@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9dce8">
+<title>Shahina — 14th Birthday</title>
+<style>
+:root{--rose:#c85f89;--deep:#793b5a;--gold:#c49b55;--pale:#fff8fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--deep);font-family:Georgia,"Times New Roman",serif;background:linear-gradient(145deg,#fff8fb,#fbe3ed 55%,#fff7fa);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#d98aaa 1px,transparent 1px);background-size:25px 25px;z-index:-1}
+main{width:min(900px,92%);margin:auto;padding:22px 0 60px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.pill,.control{border:1px solid #efbfd2;background:#fff9fc;color:var(--deep);border-radius:30px;padding:9px 13px;font: .86rem Arial,sans-serif}
+.controls{display:flex;gap:8px;align-items:center}.control{cursor:pointer}
+.hero,.panel{background:#ffffffd9;border:1px solid #f1c8d8;border-radius:27px;box-shadow:0 14px 40px #a94f7212;backdrop-filter:blur(8px)}
+.hero{text-align:center;padding:clamp(30px,7vw,66px) 20px;position:relative;overflow:hidden}
+.moon{font-size:3rem;color:var(--gold);display:block;margin-bottom:10px;animation:float 4s ease-in-out infinite}
+.kicker{font:.76rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#b46a89}
+h1{font-size:clamp(2.7rem,9vw,5rem);line-height:1;margin:14px 0;color:#a94f76;font-weight:normal}
+h1 span{display:block;font-size:.43em;color:var(--deep);margin-top:15px}
+.subtitle{font-size:1.08rem;line-height:1.8;max-width:590px;margin:18px auto;color:#80516a}
+.btn{border:0;border-radius:30px;background:linear-gradient(135deg,#d8789e,#b84f7d);color:white;padding:13px 22px;font-size:1rem;cursor:pointer;box-shadow:0 8px 20px #b84f7d35;transition:.2s}
+.btn:hover,.gift:hover{transform:translateY(-3px)}
+.section{margin-top:20px;padding:clamp(23px,5vw,40px);text-align:center}
+h2{font-size:clamp(1.55rem,4vw,2.2rem);font-weight:normal;margin:0 0 14px;color:#a94f76}
+p{line-height:1.85}.dua{font-size:1.07rem;line-height:2}
+.arabic{font-size:clamp(1.5rem,4vw,2rem);line-height:2;color:#9b5774;margin:18px 0}
+.small{font:.83rem Arial,sans-serif;color:#a06c83}.divider{color:var(--gold);letter-spacing:.5em;margin:18px}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.gift{border:1px solid #edbfd2;background:linear-gradient(145deg,#fff9fc,#fbe2ed);border-radius:20px;padding:20px 10px;color:var(--deep);cursor:pointer;transition:.2s;font:inherit;min-height:140px}
+.gift b{display:block;font-size:2.2rem;margin-bottom:10px}.gift span{font-size:.95rem}
+.reveal{margin-top:18px;background:#fff3f8;border:1px dashed #d98aaa;border-radius:20px;padding:20px;min-height:80px;animation:appear .4s ease}
+.hidden{display:none!important}
+.challenge{background:#fff4f8;border-radius:20px;padding:20px;margin-top:18px}
+.answer{border:1px solid #e8b2c8;border-radius:18px;background:#fff;color:#8b4a68;padding:10px 14px;margin:5px;cursor:pointer}
+.answer:focus,.control:focus,.btn:focus,.gift:focus{outline:3px solid #e9a9c4;outline-offset:2px}
+footer{text-align:center;padding:25px 8px 0;color:#a06c83;font-size:.9rem}
+.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.floaties span{position:absolute;bottom:-35px;color:#d8789e;animation:rise linear forwards;opacity:.8}
+.audio-note{margin-top:12px;font: .78rem Arial,sans-serif;color:#a06c83}
+@keyframes float{50%{transform:translateY(-9px)}}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@media(max-width:620px){.gifts{grid-template-columns:1fr}.gift{min-height:100px}.controls{width:100%;justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="floaties" id="floaties" aria-hidden="true"></div>
+<main>
+<nav>
+ <span class="pill">🌷 <span data-uz="Shahina uchun maxsus" data-en="Made especially for Shahina">Shahina uchun maxsus</span></span>
+ <div class="controls">
+  <button class="control" id="langBtn" type="button" aria-label="Switch language">EN</button>
+  <button class="control" id="musicBtn" type="button">♫ <span data-uz="Nasheed" data-en="Nasheed">Nasheed</span>: <span data-uz="yoqish" data-en="play">yoqish</span></button>
+ </div>
+</nav>
+<section class="hero">
+ <span class="moon">☾</span>
+ <div class="kicker" data-uz="Bugun juda alohida kun" data-en="Today is a very special day">Bugun juda alohida kun</div>
+ <h1>Shahina<span data-uz="14 yoshing muborak!" data-en="Happy 14th Birthday!">14 yoshing muborak!</span></h1>
+ <p class="subtitle" data-uz="Senga atalgan kichkina, mehrga to‘la syurpriz tayyorladim. Sahifani oxirigacha ko‘rishni unutma. 💗" data-en="I made a little surprise just for you, filled with love. Don't forget to explore until the end. 💗">Senga atalgan kichkina, mehrga to‘la syurpriz tayyorladim. Sahifani oxirigacha ko‘rishni unutma. 💗</p>
+ <button class="btn" id="startBtn" data-uz="Syurprizni boshlash ✨" data-en="Start the surprise ✨">Syurprizni boshlash ✨</button>
+ <div class="divider">✧ ❀ ✧</div>
+ <p class="small" data-uz="Yangi yoshing xayrli va barakali bo‘lsin" data-en="May your new year of life be full of goodness and blessings">Yangi yoshing xayrli va barakali bo‘lsin</p>
+ <p class="audio-note" id="audioNote" data-uz="Nasheed avtomatik boshlanishi sinab ko‘riladi. Brauzer ovozni bloklasa, yuqoridagi ♫ tugmasini bir marta bos." data-en="The nasheed will try to start automatically. If your browser blocks audio, tap the ♫ button once.">Nasheed avtomatik boshlanishi sinab ko‘riladi. Brauzer ovozni bloklasa, yuqoridagi ♫ tugmasini bir marta bos.</p>
+</section>
+
+<section class="panel section" id="wishes">
+ <h2 data-uz="Yangi yoshingga tilaklar" data-en="Wishes for your new year">Yangi yoshingga tilaklar</h2>
+ <p class="dua" data-uz="Alloh taolo umringga baraka, qalbingga xotirjamlik, hayotingga go‘zal kunlar ato etsin. Ilmingni ziyoda, yo‘lingni nurli, niyatlaringni xayrli qilsin." data-en="May Allah bless your life, fill your heart with peace, and grant you beautiful days. May your knowledge grow, your path shine, and your intentions be blessed.">Alloh taolo umringga baraka, qalbingga xotirjamlik, hayotingga go‘zal kunlar ato etsin. Ilmingni ziyoda, yo‘lingni nurli, niyatlaringni xayrli qilsin.</p>
+ <div class="arabic" lang="ar" dir="rtl">رَبِّ زِدْنِي عِلْمًا</div>
+ <p class="small" data-uz="“Robbim, ilmimni ziyoda qil.” (Toha surasi, 114-oyat)" data-en="“My Lord, increase me in knowledge.” (Surah Taha, 20:114)">“Robbim, ilmimni ziyoda qil.” (Toha surasi, 114-oyat)</p>
+</section>
+
+<section class="panel section">
+ <h2 data-uz="Sen uchun duolar 🤍" data-en="Prayers for you 🤍">Sen uchun duolar 🤍</h2>
+ <p data-uz="🌸 Har bir qadaming yaxshilik sari bo‘lsin." data-en="🌸 May every step lead you toward goodness.">🌸 Har bir qadaming yaxshilik sari bo‘lsin.</p>
+ <p data-uz="🌸 Qalbing iymon, mehr va shukr bilan to‘lsin." data-en="🌸 May your heart be filled with faith, kindness, and gratitude.">🌸 Qalbing iymon, mehr va shukr bilan to‘lsin.</p>
+ <p data-uz="🌸 Ota-onangning quvonchi, yaqinlaringning faxri bo‘l." data-en="🌸 May you be a joy to your parents and a source of pride to your loved ones.">🌸 Ota-onangning quvonchi, yaqinlaringning faxri bo‘l.</p>
+ <p data-uz="🌸 Orzularing ichida sen uchun eng xayrlilari nasib etsin." data-en="🌸 May the dreams that are best for you come true.">🌸 Orzularing ichida sen uchun eng xayrlilari nasib etsin.</p>
+ <p data-uz="🌸 Alloh seni doimo O‘z panohida asrasin." data-en="🌸 May Allah always keep you in His protection.">🌸 Alloh seni doimo O‘z panohida asrasin.</p>
+</section>
+
+<section class="panel section">
+ <h2 data-uz="Uchta sovg‘adan birini tanla 🎁" data-en="Choose one of the three gifts 🎁">Uchta sovg‘adan birini tanla 🎁</h2>
+ <p data-uz="Qaysi qutini ochishingni yuraging bilan tanla…" data-en="Choose the gift box your heart is drawn to…">Qaysi qutini ochishingni yuraging bilan tanla…</p>
+ <div class="gifts">
+  <button class="gift" data-gift="0"><b>🎀</b><span data-uz="Birinchi sovg‘a" data-en="First gift">Birinchi sovg‘a</span></button>
+  <button class="gift" data-gift="1"><b>🌙</b><span data-uz="Ikkinchi sovg‘a" data-en="Second gift">Ikkinchi sovg‘a</span></button>
+  <button class="gift" data-gift="2"><b>💌</b><span data-uz="Uchinchi sovg‘a" data-en="Third gift">Uchinchi sovg‘a</span></button>
+ </div>
+ <div class="reveal hidden" id="giftReveal" aria-live="polite"></div>
+</section>
+
+<section class="panel section">
+ <h2 data-uz="Kichkina birthday challenge! ✨" data-en="A little birthday challenge! ✨">Kichkina birthday challenge! ✨</h2>
+ <p data-uz="Bugun o‘zingga bitta chiroyli niyat qil. Qaysi biri?" data-en="Make one beautiful intention for yourself today. Which one?">Bugun o‘zingga bitta chiroyli niyat qil. Qaysi biri?</p>
+ <div class="challenge">
+  <button class="answer" data-uz="📚 Ilmimni oshiraman" data-en="📚 I will grow in knowledge">📚 Ilmimni oshiraman</button>
+  <button class="answer" data-uz="🤲 Duolarimni ko‘paytiraman" data-en="🤲 I will make more dua">🤲 Duolarimni ko‘paytiraman</button>
+  <button class="answer" data-uz="🌷 Yaxshiliklar ulashaman" data-en="🌷 I will spread kindness">🌷 Yaxshiliklar ulashaman</button>
+  <p id="challengeResult" class="small" aria-live="polite"></p>
+ </div>
+</section>
+
+<section class="panel section">
+ <h2 data-uz="Eng oxirgi sir… 🤫" data-en="One last secret… 🤫">Eng oxirgi sir… 🤫</h2>
+ <p data-uz="Eng muhim sovg‘a qutining ichida emas. Uni ochishga tayyormisan?" data-en="The most precious gift isn't inside a box. Are you ready to reveal it?">Eng muhim sovg‘a qutining ichida emas. Uni ochishga tayyormisan?</p>
+ <button class="btn" id="surpriseBtn" data-uz="Oxirgi syurprizni ochish 💝" data-en="Reveal the final surprise 💝">Oxirgi syurprizni ochish 💝</button>
+ <div class="reveal hidden" id="finalReveal">
+  <div style="font-size:2rem">✨ 🌸 ✨</div>
+  <h2 data-uz="Shahina, sen juda chiroyli va aqlli qizsan!" data-en="Shahina, you are such a beautiful and clever girl!">Shahina, sen juda chiroyli va aqlli qizsan!</h2>
+  <p data-uz="Senga berilgan eng katta sovg‘alardan biri — yana bir yangi kun, yangi imkoniyatlar va seni yaxshi ko‘radigan insonlar. 14 yoshing muborak bo‘lsin! Alloh seni ikki dunyo saodatiga erishtirsin. Omin! 🤲" data-en="Among life's greatest gifts are a new day, new opportunities, and people who care about you. Happy 14th birthday! May Allah grant you goodness in this life and the next. Ameen! 🤲">Senga berilgan eng katta sovg‘alardan biri — yana bir yangi kun, yangi imkoniyatlar va seni yaxshi ko‘radigan insonlar. 14 yoshing muborak bo‘lsin! Alloh seni ikki dunyo saodatiga erishtirsin. Omin! 🤲</p>
+  <p><strong data-uz="Seni qadrlashadi. Hech qachon buni unutma. 💗" data-en="You are loved and appreciated. Never forget that. 💗">Seni qadrlashadi. Hech qachon buni unutma. 💗</strong></p>
+ </div>
+</section>
+<footer>☾ ✧ Shahina’s 14th Birthday ✧ ☾<br><span class="small" data-uz="Mehr, duo va eng go‘zal tilaklar bilan" data-en="With love, prayers, and the warmest wishes">Mehr, duo va eng go‘zal tilaklar bilan</span></footer>
+</main>
+
+<!-- Nasheed faylini shu HTML bilan bir papkaga nasheed.mp3 nomi bilan joylang. -->
+<audio id="nasheed" src="nasheed.mp3" preload="auto" loop></audio>
+<script>
+let lang='uz';
+const audio=document.getElementById('nasheed');
+const musicBtn=document.getElementById('musicBtn');
+const audioNote=document.getElementById('audioNote');
+function setLang(next){
+ lang=next;document.documentElement.lang=lang;
+ document.querySelectorAll('[data-uz][data-en]').forEach(el=>{el.textContent=el.dataset[lang]});
+ document.getElementById('langBtn').textContent=lang==='uz'?'EN':'UZ';
+}
+document.getElementById('langBtn').addEventListener('click',()=>setLang(lang==='uz'?'en':'uz'));
+function updateMusicLabel(){
+ musicBtn.innerHTML=audio.paused?'♫ '+(lang==='uz'?'Nasheed: yoqish':'Nasheed: play'):'♫ '+(lang==='uz'?'Pauza':'Pause');
+}
+async function tryPlay(){
+ try{await audio.play();updateMusicLabel();}
+ catch(err){audioNote.textContent=lang==='uz'?'Brauzer avtomatik ovozni chekladi. Nasheedni boshlash uchun ♫ tugmasini bos.':'Your browser blocked autoplay. Tap the ♫ button to start the nasheed.';}
+}
+musicBtn.addEventListener('click',async()=>{if(audio.paused){await tryPlay()}else{audio.pause();updateMusicLabel()}});
+window.addEventListener('load',()=>{tryPlay();});
+document.addEventListener('pointerdown',()=>{if(audio.paused)tryPlay();},{once:true});
+document.getElementById('startBtn').addEventListener('click',()=>document.getElementById('wishes').scrollIntoView({behavior:'smooth'}));
+
+const giftMessages=[
+ {uz:'🎀 Birinchi sovg‘a — har kuni o‘zingdagi yaxshiliklarni ko‘ra oladigan go‘zal qalb. O‘zingga mehribon bo‘l!',en:'🎀 Gift one — a beautiful heart that notices the good in every day. Be kind to yourself!'},
+ {uz:'🌙 Ikkinchi sovg‘a — qalbingga sokinlik beradigan duo: Allohim, menga foydali ilm, pok rizq va qabul bo‘ladigan amal nasib et.',en:'🌙 Gift two — a prayer for peace: O Allah, grant me beneficial knowledge, wholesome provision, and deeds that are accepted.'},
+ {uz:'💌 Uchinchi sovg‘a — kelajakdagi o‘zingga maktub: “Orzularing sari shoshilmay, ishonch bilan yur. Har bir kichik qadaming ham qadrlidir.”',en:'💌 Gift three — a letter to your future self: “Move toward your dreams with patience and confidence. Every small step matters.”'}
+];
+document.querySelectorAll('.gift').forEach(btn=>btn.addEventListener('click',()=>{
+ const msg=giftMessages[Number(btn.dataset.gift)][lang];
+ const box=document.getElementById('giftReveal');box.textContent=msg;box.classList.remove('hidden');
+}));
+document.querySelectorAll('.answer').forEach(btn=>btn.addEventListener('click',()=>{
+ document.getElementById('challengeResult').textContent=lang==='uz'?'Ajoyib niyat! Alloh uni amalga oshirishda senga yordam bersin. 🌷':'What a lovely intention! May Allah help you make it happen. 🌷';
+}));
+document.getElementById('surpriseBtn').addEventListener('click',()=>{
+ document.getElementById('finalReveal').classList.remove('hidden');
+ document.getElementById('surpriseBtn').classList.add('hidden');
+ for(let i=0;i<45;i++){const s=document.createElement('span');s.textContent=['✦','♡','✧','❀','🌸'][Math.floor(Math.random()*5)];s.style.left=Math.random()*100+'%';s.style.animationDuration=(3+Math.random()*4)+'s';s.style.fontSize=(14+Math.random()*18)+'px';document.getElementById('floaties').appendChild(s);setTimeout(()=>s.remove(),7500);}
+ document.getElementById('finalReveal').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
